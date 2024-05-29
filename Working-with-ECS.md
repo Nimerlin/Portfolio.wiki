@@ -67,3 +67,8 @@ To deploy your applications to ECS, you need to push your Docker images to a con
    ```sh
    docker build -t my-app .
    docker tag my-app:latest <aws_account_id>.dkr.ecr.<region>.amazonaws.com/my-app:latest
+
+2. **Push your Docker image to Amazon ECR**:
+   ```sh
+   aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <aws_account_id>.dkr.ecr.<region>.amazonaws.com
+   docker push <aws_account_id>.dkr.ecr.<region>.amazonaws.com/my-app:latest
